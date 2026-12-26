@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pasindu Manodya — Software Engineering | DevOps & Frontend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Pasindu Manodya, specializing in DevOps, Cloud Infrastructure, Cybersecurity, and modern Frontend Development from Sri Lanka."
+    />
+    <meta name="author" content="Pasindu Manodya" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafbff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060913" />
+
+    <!-- Apply saved theme before first paint (light is the default) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("pm-portfolio-theme");
+          var theme = saved === "dark" || saved === "light" ? saved : "light";
+          document.documentElement.classList.remove("dark", "light");
+          document.documentElement.classList.add(theme);
+        } catch (e) {
+          /* keep default light */
+        }
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pasindu Manodya — DevOps & Frontend Developer" />
+    <meta
+      property="og:description"
+      content="I build modern web experiences and explore cloud infrastructure, automation, and DevOps engineering."
+    />
+    <meta property="og:image" content="/images/profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pasindu Manodya — DevOps & Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Software Engineering | Aspiring DevOps Engineer | Frontend Developer — Sri Lanka."
+    />
+
+    <!-- Fonts: Space Grotesk + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Google Material Symbols Rounded -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='66' font-size='48' font-family='monospace' fill='%23ffffff' text-anchor='middle' font-weight='bold'%3EPM%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

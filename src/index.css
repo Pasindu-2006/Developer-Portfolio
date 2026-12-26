@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* Class-based dark variant (html.dark) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-electric-300: #93c5fd;
+  --color-electric-400: #60a5fa;
+  --color-electric-500: #2563eb;
+  --color-violet-glow: #7c3aed;
+}
+
+/* Semantic color tokens — WCAG AA+ contrast in both Light and Dark themes */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-overlay: var(--overlay);
+  --color-overlay-strong: var(--overlay-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-violet-dot: var(--violet-dot);
+}
+
+/* ---- Light theme (default — clean minimal editorial UI) ---- */
+:root,
+html.light {
+  --surface: #fafbff;
+  --surface-2: #f2f5fb;
+  --surface-3: #ffffff;
+  --surface-4: #e5ebf6;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --faint: #64748b;
+  --line: rgba(15, 23, 42, 0.095);
+  --overlay: rgba(15, 23, 42, 0.035);
+  --overlay-strong: rgba(15, 23, 42, 0.07);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --violet-dot: #7c3aed;
+  --grid-line: rgba(15, 23, 42, 0.042);
+  --grad-start: #2563eb;
+  --grad-mid: #3b82f6;
+  --grad-end: #4f46e5;
+  --grad-text-start: #1d4ed8;
+  --grad-text-mid: #2563eb;
+  --grad-text-end: #6366f1;
+  color-scheme: light;
+}
+
+/* ---- Dark theme ---- */
+html.dark {
+  --surface: #060913;
+  --surface-2: #0a1020;
+  --surface-3: #0f172b;
+  --surface-4: #182342;
+  --ink: #f8fafc;
+  --ink-soft: #d5dfec;
+  --muted: #9eb0c8;
+  --faint: #8494ad;
+  --line: rgba(255, 255, 255, 0.1);
+  --overlay: rgba(255, 255, 255, 0.045);
+  --overlay-strong: rgba(255, 255, 255, 0.09);
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-soft: rgba(96, 165, 250, 0.13);
+  --violet-dot: #a78bfa;
+  --grid-line: rgba(96, 165, 250, 0.05);
+  --grad-start: #2563eb;
+  --grad-mid: #3b82f6;
+  --grad-end: #6366f1;
+  --grad-text-start: #60a5fa;
+  --grad-text-mid: #38bdf8;
+  --grad-text-end: #818cf8;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink-soft);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.24);
+  color: inherit;
+}
+
+/* Smooth color transition while switching themes */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
+  transition-delay: 0s !important;
+}
+
+/* Material Symbols */
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  user-select: none;
+}
+
+/* Subtle grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Electric-blue gradient utilities for focal actions, active pills, and subtle highlights */
+@utility bg-blue-gradient {
+  background-image: linear-gradient(110deg, var(--grad-start) 0%, var(--grad-mid) 52%, var(--grad-end) 100%);
+  &:hover {
+    background-image: linear-gradient(110deg, #1d4ed8 0%, #2563eb 52%, #4338ca 100%);
+  }
+}
+
+@utility text-blue-gradient {
+  background-image: linear-gradient(100deg, var(--grad-text-start) 0%, var(--grad-text-mid) 52%, var(--grad-text-end) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-blue-wash {
+  background-image: linear-gradient(
+    145deg,
+    rgba(37, 99, 235, 0.075) 0%,
+    var(--surface-3) 50%,
+    rgba(79, 70, 229, 0.065) 100%
+  );
+}
+html.dark .bg-blue-wash {
+  background-image: linear-gradient(
+    145deg,
+    rgba(59, 130, 246, 0.13) 0%,
+    var(--surface-3) 55%,
+    rgba(99, 102, 241, 0.1) 100%
+  );
+}
+
+/* Right-to-left continuous slideshow marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-rtl-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 48s linear infinite;
+  will-change: transform;
+}
+
+/* Hover pauses the continuous slideshow */
+.pause-hover:hover .animate-marquee-rtl,
+.pause-hover:hover .animate-marquee-rtl-slow,
+.animate-marquee-rtl:hover,
+.animate-marquee-rtl-slow:hover {
+  animation-play-state: paused !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-4);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

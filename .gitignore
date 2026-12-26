@@ -1,0 +1,45 @@
+# Dependencies and build output (build output contains personal data)
+node_modules/
+dist/
+build/
+.vite/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Private data folder (content, images, assets, contact details)
+src/data/
+
+# CV and personal documents
+**/cv.html
+*.[pP][dD][fF]
+*.doc
+*.docx
+
+# Profile picture, in any folder
+**/profile.[jJ][pP][gG]
+**/profile.[jJ][pP][eE][gG]
+**/profile.[pP][nN][gG]
+**/profile.[wW][eE][bB][pP]
+
+# Archives and backups that may contain private files
+*.zip
+*.rar
+*.7z
+*.bak
+*.old
+*~
+
+# Deployment settings, logs, editor and OS files
+.vercel/
+.netlify/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
